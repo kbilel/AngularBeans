@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a5f4a"/>
+      <stop offset="100%" style="stop-color:#0d3d2e"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="192" height="192" rx="40" fill="url(#bg)"/>
+  
+  <!-- Mosque Icon -->
+  <g fill="#ffffff" transform="translate(32, 40)">
+    <!-- Main Dome -->
+    <ellipse cx="64" cy="50" rx="45" ry="35"/>
+    
+    <!-- Left Minaret -->
+    <rect x="10" y="45" width="15" height="70" rx="2"/>
+    <ellipse cx="17.5" cy="45" rx="7.5" ry="10"/>
+    <rect x="14" y="30" width="7" height="15"/>
+    <polygon points="10,30 17.5,15 25,30"/>
+    
+    <!-- Right Minaret -->
+    <rect x="103" y="45" width="15" height="70" rx="2"/>
+    <ellipse cx="110.5" cy="45" rx="7.5" ry="10"/>
+    <rect x="107" y="30" width="7" height="15"/>
+    <polygon points="103,30 110.5,15 118,30"/>
+    
+    <!-- Central Dome Top -->
+    <circle cx="64" cy="25" r="8"/>
+    <rect x="62" y="5" width="4" height="20"/>
+    <polygon points="58,5 64,-8 70,5"/>
+    
+    <!-- Base -->
+    <rect x="25" y="75" width="78" height="40" rx="3"/>
+    
+    <!-- Door -->
+    <rect x="52" y="85" width="24" height="30" rx="12" fill="#1a5f4a"/>
+    
+    <!-- Windows -->
+    <ellipse cx="40" cy="95" rx="6" ry="10" fill="#1a5f4a"/>
+    <ellipse cx="88" cy="95" rx="6" ry="10" fill="#1a5f4a"/>
+  </g>
+</svg>

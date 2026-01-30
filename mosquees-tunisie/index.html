@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a5f4a">
+    <meta name="description" content="دليل المساجد في تونس - أوقات الصلاة والمواقع">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="مساجد تونس">
+    
+    <title>مساجد تونس | Mosquées de Tunisie</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg">
+    <link rel="apple-touch-icon" href="icons/icon-192.svg">
+    
+    <!-- Google Fonts - Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <i class="fas fa-mosque splash-icon"></i>
+            <h1>مساجد تونس</h1>
+            <p>Mosquées de Tunisie</p>
+            <div class="loader"></div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="app-title">
+                    <i class="fas fa-mosque"></i>
+                    مساجد تونس
+                </h1>
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <!-- Search Bar (Hidden by default) -->
+            <div class="search-bar" id="searchBar">
+                <input type="text" id="searchInput" placeholder="ابحث عن مسجد...">
+                <button class="close-search" id="closeSearch">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Prayer Times Banner -->
+        <section class="prayer-times-banner" id="prayerBanner">
+            <div class="current-prayer">
+                <span class="prayer-label">الصلاة القادمة</span>
+                <span class="prayer-name" id="nextPrayer">الظهر</span>
+                <span class="prayer-time" id="nextPrayerTime">12:30</span>
+            </div>
+            <div class="countdown" id="countdown">
+                <span class="countdown-label">الوقت المتبقي</span>
+                <span class="countdown-time" id="countdownTime">01:23:45</span>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Home View -->
+            <section class="view active" id="homeView">
+                <!-- Quick Prayer Times -->
+                <div class="prayer-times-card">
+                    <h2><i class="fas fa-clock"></i> أوقات الصلاة اليوم</h2>
+                    <div class="prayer-grid" id="prayerGrid">
+                        <!-- Prayer times will be inserted by JS -->
+                    </div>
+                </div>
+
+                <!-- Featured Mosques -->
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> مساجد مميزة</h2>
+                    <a href="#" class="see-all" data-view="mosques">عرض الكل</a>
+                </div>
+                <div class="mosque-carousel" id="featuredMosques">
+                    <!-- Featured mosques will be inserted by JS -->
+                </div>
+
+                <!-- Nearby Mosques -->
+                <div class="section-header">
+                    <h2><i class="fas fa-location-dot"></i> مساجد قريبة منك</h2>
+                </div>
+                <div class="mosque-list" id="nearbyMosques">
+                    <!-- Nearby mosques will be inserted by JS -->
+                </div>
+            </section>
+
+            <!-- Mosques List View -->
+            <section class="view" id="mosquesView">
+                <!-- Filter Buttons -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="tunis">تونس</button>
+                    <button class="filter-btn" data-filter="sfax">صفاقس</button>
+                    <button class="filter-btn" data-filter="sousse">سوسة</button>
+                    <button class="filter-btn" data-filter="kairouan">القيروان</button>
+                </div>
+                
+                <div class="mosque-list-full" id="mosquesList">
+                    <!-- All mosques will be inserted by JS -->
+                </div>
+            </section>
+
+            <!-- Map View -->
+            <section class="view" id="mapView">
+                <div id="map" class="map-container"></div>
+            </section>
+
+            <!-- Prayer Times View -->
+            <section class="view" id="prayerView">
+                <div class="prayer-header">
+                    <div class="hijri-date" id="hijriDate">
+                        <i class="fas fa-moon"></i>
+                        <span>15 رجب 1446</span>
+                    </div>
+                    <div class="gregorian-date" id="gregorianDate">
+                        <i class="fas fa-calendar"></i>
+                        <span>30 يناير 2026</span>
+                    </div>
+                </div>
+                
+                <div class="prayer-times-full" id="prayerTimesFull">
+                    <!-- Full prayer times will be inserted by JS -->
+                </div>
+                
+                <div class="qibla-direction">
+                    <h3><i class="fas fa-compass"></i> اتجاه القبلة</h3>
+                    <div class="qibla-compass" id="qiblaCompass">
+                        <div class="compass-arrow"></div>
+                        <span class="qibla-degrees">119° جنوب شرق</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mosque Detail View -->
+            <section class="view" id="detailView">
+                <div class="detail-content" id="detailContent">
+                    <!-- Mosque details will be inserted by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Side Menu -->
+        <nav class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <i class="fas fa-mosque"></i>
+                <h2>مساجد تونس</h2>
+                <p>Mosquées de Tunisie</p>
+            </div>
+            <ul class="menu-items">
+                <li class="menu-item active" data-view="home">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </li>
+                <li class="menu-item" data-view="mosques">
+                    <i class="fas fa-mosque"></i>
+                    <span>المساجد</span>
+                </li>
+                <li class="menu-item" data-view="map">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>الخريطة</span>
+                </li>
+                <li class="menu-item" data-view="prayer">
+                    <i class="fas fa-clock"></i>
+                    <span>أوقات الصلاة</span>
+                </li>
+            </ul>
+            <div class="menu-footer">
+                <button class="language-toggle" id="langToggle">
+                    <i class="fas fa-language"></i>
+                    <span>العربية / Français</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menu Overlay -->
+        <div class="menu-overlay" id="menuOverlay"></div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-view="home">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </button>
+            <button class="nav-item" data-view="mosques">
+                <i class="fas fa-mosque"></i>
+                <span>المساجد</span>
+            </button>
+            <button class="nav-item" data-view="map">
+                <i class="fas fa-map-marked-alt"></i>
+                <span>الخريطة</span>
+            </button>
+            <button class="nav-item" data-view="prayer">
+                <i class="fas fa-clock"></i>
+                <span>الصلاة</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-message"></span>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Main Application JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>

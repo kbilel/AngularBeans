@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg512" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a5f4a"/>
+      <stop offset="100%" style="stop-color:#0d3d2e"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="512" height="512" rx="100" fill="url(#bg512)"/>
+  
+  <!-- Mosque Icon -->
+  <g fill="#ffffff" transform="translate(80, 100)">
+    <!-- Main Dome -->
+    <ellipse cx="176" cy="140" rx="120" ry="95"/>
+    
+    <!-- Left Minaret -->
+    <rect x="25" y="120" width="40" height="190" rx="5"/>
+    <ellipse cx="45" cy="120" rx="20" ry="28"/>
+    <rect x="35" y="80" width="20" height="40"/>
+    <polygon points="25,80 45,35 65,80"/>
+    
+    <!-- Right Minaret -->
+    <rect x="287" y="120" width="40" height="190" rx="5"/>
+    <ellipse cx="307" cy="120" rx="20" ry="28"/>
+    <rect x="297" y="80" width="20" height="40"/>
+    <polygon points="287,80 307,35 327,80"/>
+    
+    <!-- Central Dome Top -->
+    <circle cx="176" cy="60" r="22"/>
+    <rect x="170" y="10" width="12" height="55"/>
+    <polygon points="158,10 176,-25 194,10"/>
+    
+    <!-- Base -->
+    <rect x="65" y="205" width="222" height="105" rx="8"/>
+    
+    <!-- Door -->
+    <rect x="141" y="225" width="70" height="85" rx="35" fill="#1a5f4a"/>
+    
+    <!-- Windows -->
+    <ellipse cx="100" cy="255" rx="18" ry="28" fill="#1a5f4a"/>
+    <ellipse cx="252" cy="255" rx="18" ry="28" fill="#1a5f4a"/>
+  </g>
+  
+  <!-- Star decorations -->
+  <g fill="#c9a227" opacity="0.6">
+    <polygon points="90,90 95,80 100,90 110,92 100,98 102,108 95,100 88,108 90,98 80,92"/>
+    <polygon points="420,90 425,80 430,90 440,92 430,98 432,108 425,100 418,108 420,98 410,92"/>
+    <polygon points="90,420 95,410 100,420 110,422 100,428 102,438 95,430 88,438 90,428 80,422"/>
+    <polygon points="420,420 425,410 430,420 440,422 430,428 432,438 425,430 418,438 420,428 410,422"/>
+  </g>
+</svg>

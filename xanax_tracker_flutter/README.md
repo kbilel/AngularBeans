@@ -136,3 +136,4 @@ Les contributions sont les bienvenues! N'hésitez pas à:
 ## 📋 Licence
 
 Cette application est fournie gratuitement pour un usage personnel.
+# Trigger build

@@ -1,0 +1,142 @@
+# GitHub Actions workflow to build Flutter APK
+# This workflow automatically builds an APK when code is pushed to the flutter branch
+
+name: Build Flutter APK
+
+on:
+  push:
+    branches:
+      - cursor/suivi-sevrage-xanax-flutter
+      - main
+    paths:
+      - 'xanax_tracker_flutter/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'xanax_tracker_flutter/**'
+  workflow_dispatch:  # Allow manual triggering
+
+jobs:
+  build-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    
+    defaults:
+      run:
+        working-directory: xanax_tracker_flutter
+
+    steps:
+      # Checkout the repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Setup Java (required for Android build)
+      - name: Setup Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      # Setup Flutter
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+          cache: true
+
+      # Get Flutter dependencies
+      - name: Get dependencies
+        run: flutter pub get
+
+      # Analyze code for issues
+      - name: Analyze code
+        run: flutter analyze --no-fatal-infos || true
+
+      # Build APK (release mode)
+      - name: Build APK
+        run: flutter build apk --release --no-tree-shake-icons
+
+      # Rename APK with version info
+      - name: Rename APK
+        run: |
+          mkdir -p ../artifacts
+          cp build/app/outputs/flutter-apk/app-release.apk ../artifacts/SuiviSevrageXanax-v1.0.0-release.apk
+
+      # Upload APK as artifact
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SuiviSevrageXanax-APK
+          path: artifacts/SuiviSevrageXanax-v1.0.0-release.apk
+          retention-days: 90
+
+      # Create release (only on main branch push)
+      - name: Create Release
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: v1.0.0-${{ github.run_number }}
+          name: Suivi Sevrage Xanax v1.0.0 (Build ${{ github.run_number }})
+          body: |
+            ## 📱 Suivi Sevrage Xanax - Application Flutter
+            
+            ### Fonctionnalités:
+            - ✅ Suivi des doses quotidiennes
+            - 📅 Calendrier avec historique
+            - 📝 Journal des notes et humeurs
+            - 🧠 Tableau de Beck (TCC)
+            - 💾 Export/Import des données
+            
+            ### Installation:
+            1. Téléchargez le fichier APK ci-dessous
+            2. Sur votre téléphone Android, autorisez l'installation d'applications inconnues
+            3. Ouvrez le fichier APK pour l'installer
+            
+            ⚕️ **Avertissement**: Cette application est un outil d'aide au suivi personnel et ne remplace pas un avis médical.
+          files: artifacts/SuiviSevrageXanax-v1.0.0-release.apk
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Job to build debug APK (faster, for testing)
+  build-debug:
+    name: Build Debug APK
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    
+    defaults:
+      run:
+        working-directory: xanax_tracker_flutter
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build Debug APK
+        run: flutter build apk --debug
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SuiviSevrageXanax-Debug-APK
+          path: xanax_tracker_flutter/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
